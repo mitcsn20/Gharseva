@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#176b45">
+<title>GharSeva – Home Repair Booking</title>
+<style>
+:root{--green:#176b45;--green2:#218b5b;--ink:#17231d;--muted:#68766e;--bg:#f4f7f5;--line:#e2eae5}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,#125b3a,#218b5b);color:white;padding:22px 18px 26px;border-radius:0 0 24px 24px}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:760px;margin:auto}
+.logo{font-weight:800;font-size:24px;letter-spacing:.2px}.tag{font-size:12px;opacity:.9;margin-top:4px}
+.pill{border:1px solid #ffffff70;border-radius:20px;padding:8px 11px;font-size:12px}
+main{max-width:760px;margin:-10px auto 35px;padding:0 14px}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:17px;margin:14px 0;box-shadow:0 4px 18px #153b2410}
+h2{font-size:17px;margin:0 0 13px}p{color:var(--muted);font-size:13px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.service{border:1px solid var(--line);background:#fff;border-radius:13px;padding:13px 10px;text-align:left;cursor:pointer;font-weight:700;color:var(--ink)}
+.service span{display:block;font-size:24px;margin-bottom:7px}.service small{display:block;color:var(--muted);font-weight:400;margin-top:4px}
+.service.active{border:2px solid var(--green2);background:#effaf3}
+label{display:block;font-size:12px;font-weight:700;margin:12px 0 6px}
+input,textarea,select{width:100%;border:1px solid #d7e1da;border-radius:11px;padding:12px;font:inherit;font-size:14px;background:white}
+textarea{min-height:75px;resize:vertical}
+.row{display:flex;gap:9px}.row>*{flex:1}
+button{border:0;border-radius:12px;padding:13px 15px;font-weight:700;font-size:14px;cursor:pointer}
+.primary{background:var(--green);color:white;width:100%;margin-top:14px}.secondary{background:#edf5ef;color:var(--green);margin-top:8px}
+.pay{display:flex;gap:10px}.pay label{flex:1;border:1px solid var(--line);padding:12px;border-radius:12px;margin:0;font-weight:600}
+.pay input{width:auto;margin-right:5px}
+.status{display:none;background:#effaf3;border:1px solid #cdebd7;padding:14px;border-radius:13px;margin-top:14px}
+.status strong{color:var(--green)}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:12px 20px 28px}
+.notice{font-size:11px;color:var(--muted)}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="top"><div><div class="logo">🏠 GharSeva</div><div class="tag">Trusted home repair, at your doorstep</div></div><div class="pill">Customer App</div></div></header>
+<main>
+<section class="card">
+<h2>What service do you need?</h2>
+<div class="grid" id="services">
+<button class="service active" data-service="Electrician"><span>⚡</span>Electrician<small>Wiring, switches, lights</small></button>
+<button class="service" data-service="Fan & Light"><span>💡</span>Fan & Light<small>Installation and repair</small></button>
+<button class="service" data-service="AC Repair"><span>❄️</span>AC Repair<small>Service and troubleshooting</small></button>
+<button class="service" data-service="Refrigerator"><span>🧊</span>Refrigerator<small>Cooling and repair</small></button>
+<button class="service" data-service="Washing Machine"><span>🧺</span>Washing Machine<small>Repair and maintenance</small></button>
+<button class="service" data-service="TV & Electronics"><span>📺</span>TV & Electronics<small>Home electronics repair</small></button>
+</div>
+</section>
+<section class="card">
+<h2>Booking details</h2>
+<div class="row"><div><label>Your name</label><input id="name" placeholder="Enter full name"></div><div><label>Mobile number</label><input id="mobile" inputmode="numeric" maxlength="10" placeholder="10-digit number"></div></div>
+<label>Service address</label><input id="address" placeholder="House / street / area / city">
+<button class="secondary" type="button" id="locate">📍 Use my current location</button>
+<label>Describe the problem</label><textarea id="problem" placeholder="Tell us what needs repair..."></textarea>
+<label>Preferred payment method</label>
+<div class="pay"><label><input type="radio" name="payment" value="Cash" checked> Cash</label><label><input type="radio" name="payment" value="Online"> Online</label></div>
+<p class="notice">Online payment is a demo selection only. Payment gateway integration is required to collect real payments.</p>
+<button class="primary" id="book">Find nearby technician</button>
+<div class="status" id="status"><strong>Booking request created!</strong><p id="statusText"></p><p class="notice">Demo mode: this request is saved only in this browser. Nearby technician matching requires a connected backend and technician GPS data.</p></div>
+</section>
+<section class="card">
+<h2>How GharSeva works</h2>
+<p>1. Select a repair service and share your address.</p><p>2. GharSeva finds eligible nearby technicians.</p><p>3. A technician accepts your request and visits you.</p><p>4. Pay by cash or online after the repair.</p>
+</section>
+</main>
+<footer>GharSeva • Home Electrical & Electronics Repair<br>For smoke, fire, electric shock or exposed live wires, keep away and contact emergency services.</footer>
+<script>
+let selected="Electrician";
+document.querySelectorAll(".service").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".service").forEach(x=>x.classList.remove("active"));b.classList.add("active");selected=b.dataset.service}));
+document.getElementById("locate").addEventListener("click",()=>{
+ if(!navigator.geolocation){alert("Location is not supported by this browser.");return}
+ navigator.geolocation.getCurrentPosition(pos=>{document.getElementById("address").value="GPS: "+pos.coords.latitude.toFixed(5)+", "+pos.coords.longitude.toFixed(5);},()=>alert("Could not get location. Please allow location permission or enter address manually."));
+});
+document.getElementById("book").addEventListener("click",()=>{
+ const name=document.getElementById("name").value.trim(), mobile=document.getElementById("mobile").value.trim(), address=document.getElementById("address").value.trim(), problem=document.getElementById("problem").value.trim(), payment=document.querySelector('input[name="payment"]:checked').value;
+ if(!name||!/^[0-9]{10}$/.test(mobile)||!address||!problem){alert("Please enter your name, valid 10-digit mobile number, address and problem.");return}
+ const booking={id:"GS"+Date.now(),name,mobile,address,problem,service:selected,payment,status:"Searching for technician",createdAt:new Date().toISOString()};
+ const all=JSON.parse(localStorage.getItem("gharsevaDemoBookings")||"[]");all.push(booking);localStorage.setItem("gharsevaDemoBookings",JSON.stringify(all));
+ document.getElementById("statusText").textContent="Booking ID: "+booking.id+" • Service: "+selected+" • Payment: "+payment+". Your demo request has been saved.";
+ document.getElementById("status").style.display="block";
+});
+</script>
+</body>
+</html>
